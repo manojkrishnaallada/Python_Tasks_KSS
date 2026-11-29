@@ -66,6 +66,25 @@ pd.set_option("display.width", 200)
 # =====================================================================
 # SCENARIO 1 : Data Loading & Preprocessing
 # =====================================================================
+
+"""You are given the ign.csv dataset containing game reviews. 
+Tasks: 
+1. Load the dataset using Pandas. 
+2. Display: 
+○ First 5 rows (head()) 
+○ Last 5 rows (tail()) 
+○ Shape of dataset 
+3. Remove the unnecessary column: 
+○ "Unnamed: 0" (index column) 
+4. Check for missing values in: 
+○ score, genre, platform 
+5. Handle missing values: 
+○ Fill numeric column score with mean 
+○ Fill categorical column genre with mode 
+6. Ensure correct data types: 
+○ score → float 
+○ release_year, release_month, release_day → integer"""
+
 print("\n" + "=" * 60)
 print("SCENARIO 1 : Data Loading & Preprocessing")
 print("=" * 60)
@@ -115,6 +134,20 @@ print(df.dtypes)
 # =====================================================================
 # SCENARIO 2 : Line Graph (Score Trend) + Save
 # =====================================================================
+
+"""You want to analyze how game scores change over time. 
+Tasks: 
+1. Group data by release_year. 
+2. Calculate average score per year using Pandas. 
+3. Convert results into NumPy arrays. 
+4. Plot a line graph: 
+○ X-axis → release_year 
+○ Y-axis → average score 
+5. Add: 
+○ Title: "Average Game Score Over Years" 
+○ Axis labels 
+6. Save the graph: plt.savefig("avg_score_trend.png")"""
+
 print("\n" + "=" * 60)
 print("SCENARIO 2 : Average Game Score Over Years (Line Graph)")
 print("=" * 60)
@@ -166,6 +199,20 @@ else:
 # =====================================================================
 # SCENARIO 3 : Filtering + Bar Chart (Top Platforms) + Save
 # =====================================================================
+
+"""You want to compare top platforms. 
+Tasks: 
+1. Filter dataset where: 
+○ score > 7 
+2. Count number of high-rated games per platform. 
+3. Select top 10 platforms using Pandas. 
+4. Convert data into NumPy arrays. 
+5. Plot a bar chart: 
+○ X-axis → platform 
+○ Y-axis → count of games 
+6. Rotate x-axis labels for readability. 
+Save the graph: plt.savefig("top_platforms_bar.png")"""
+
 print("\n" + "=" * 60)
 print("SCENARIO 3 : Top 10 Platforms for High-Rated Games (Bar Chart)")
 print("=" * 60)
@@ -207,6 +254,19 @@ print(f"\nPlatform with the most high-rated games: {platform_names[0]} ({platfor
 # =====================================================================
 # SCENARIO 4 : Aggregation + Pie Chart (Genre Distribution) + Save
 # =====================================================================
+
+"""
+You want to analyze genre distribution. 
+Tasks: 
+1. Count the number of games per genre. 
+2. Select top 5 genres using Pandas. 
+3. Prepare labels and values. 
+4. Plot a pie chart: 
+○ Labels → genre 
+○ Values → count 
+5. Add percentage labels (autopct). 
+Save the graph: plt.savefig("genre_distribution.png")"""
+
 print("\n" + "=" * 60)
 print("SCENARIO 4 : Top 5 Genres (Pie Chart)")
 print("=" * 60)
@@ -234,6 +294,46 @@ print(f"\nMost common genre: {genre_labels[0]}")
 # =====================================================================
 # SCENARIO 5 : Advanced Analysis + Multiple Graphs
 # =====================================================================
+
+"""
+You are asked to perform a detailed analysis of review patterns. 
+Part 1: Feature Engineering 
+1. Create a new column: 
+○ score_category: 
+■ score >= 9 → "Excellent" 
+■ 7 <= score < 9 → "Good" 
+■ < 7 → "Average" 
+2. Convert editors_choice: 
+○ Y → 1, N → 0 
+
+Part 2: NumPy Analysis 
+3. Use NumPy to: 
+○ Calculate yearly score growth using np.diff() on average yearly scores
+
+Part 3: Visualizations 
+Line Graph 
+4. Plot trend of: 
+○ Average score per release_year 
+
+Stacked Bar Chart 
+5. Show count of: 
+○ score_category per release_year 
+
+Histogram 
+6. Plot distribution of: 
+○ score 
+
+Part 4: Save All Graphs 
+plt.savefig("score_trend.png") 
+plt.savefig("score_category_stacked.png") 
+plt.savefig("score_distribution.png") 
+
+Part 5: Insights 
+Identify: 
+● Which years had highest scores 
+● Whether high scores increased over time 
+● If editors_choice correlates with high scores"""
+
 print("\n" + "=" * 60)
 print("SCENARIO 5 : Advanced Analysis + Multiple Graphs")
 print("=" * 60)
