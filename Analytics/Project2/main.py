@@ -29,6 +29,7 @@
 #                run main.py (IDLE: F5, or terminal: python main.py)
 #   NOTE       : All graphs are saved automatically inside a folder called
 #                "graphs" (created by the program)
+#
 # =====================================================================
 
 
@@ -156,17 +157,17 @@ print("=" * 60)
 yearly_avg = df.groupby("release_year")["score"].mean()
 print(yearly_avg.round(2))
 
-# DATA QUALITY CHECK: count how many reviews each year has.
-# The year 1970 has only ONE review (its date is 1970-01-01, which is clearly a
-# default/wrong date), so its "average" is not reliable and it would stretch the
-# graph with a 26-year empty gap (1970 -> 1996). Such years are removed from
-# the year-wise graphs below.
+# DATA NOTE: count how many reviews each year has.
+# The year 1970 has only ONE review (its date is 1970-01-01, which looks like a
+# default date, not a real release). The question says to group by release_year,
+# so we keep ALL years in the graph, but the 1970 value comes from a single
+# review and should not be read as a real trend.
 reviews_per_year = df.groupby("release_year")["score"].count()
-reliable_years = reviews_per_year[reviews_per_year >= MIN_REVIEWS].index
-removed_years = list(reviews_per_year[reviews_per_year < MIN_REVIEWS].index)
-print("\nYears left out of the graphs (fewer than", MIN_REVIEWS, "reviews):", removed_years)
+few_reviews = list(reviews_per_year[reviews_per_year < MIN_REVIEWS].index)
+print("\nYears with fewer than", MIN_REVIEWS, "reviews:", few_reviews)
 
-yearly_avg = yearly_avg[yearly_avg.index.isin(reliable_years)]
+# Years with enough reviews (used only for the insights at the end)
+reliable_years = reviews_per_year[reviews_per_year >= MIN_REVIEWS].index
 
 # 3. Convert the results into NumPy arrays
 years = yearly_avg.index.to_numpy()        # array of years
@@ -178,7 +179,7 @@ plt.plot(years, avg_scores, marker="o", color="darkblue")
 plt.title("Average Game Score Over Years")
 plt.xlabel("Release Year")
 plt.ylabel("Average Score")
-plt.xticks(years, rotation=45)             # show every year as a whole number (no 1997.5)
+plt.xticks(years, rotation=90, fontsize=8)  # show every year as a whole number (no 1997.5)
 plt.grid(True)
 plt.tight_layout()
 
@@ -187,13 +188,18 @@ plt.savefig(os.path.join(GRAPH_FOLDER, "avg_score_trend.png"))
 plt.show()
 plt.close()
 
-# Quick reading of the trend
-print(f"\nAverage score in {years[0]}: {avg_scores[0]:.2f}")
-print(f"Average score in {years[-1]}: {avg_scores[-1]:.2f}")
-if avg_scores[-1] > avg_scores[0]:
-    print("Overall the average score has INCREASED over the years.")
+# Quick reading of the trend.
+# We compare the first and last year that have enough reviews, because the 1970
+# value is based on a single review.
+first_year = reliable_years[0]
+last_year = reliable_years[-1]
+print(f"\nAverage score in {first_year}: {yearly_avg[first_year]:.2f}")
+print(f"Average score in {last_year}: {yearly_avg[last_year]:.2f}")
+if yearly_avg[last_year] > yearly_avg[first_year]:
+    print(f"From {first_year} to {last_year} the average score has INCREASED.")
 else:
-    print("Overall the average score has DECREASED over the years.")
+    print(f"From {first_year} to {last_year} the average score has DECREASED.")
+print("Note: 1970 (8.50) is a single review, so it is not a real trend.")
 
 
 # =====================================================================
@@ -255,8 +261,7 @@ print(f"\nPlatform with the most high-rated games: {platform_names[0]} ({platfor
 # SCENARIO 4 : Aggregation + Pie Chart (Genre Distribution) + Save
 # =====================================================================
 
-"""
-You want to analyze genre distribution. 
+"""You want to analyze genre distribution. 
 Tasks: 
 1. Count the number of games per genre. 
 2. Select top 5 genres using Pandas. 
@@ -295,8 +300,7 @@ print(f"\nMost common genre: {genre_labels[0]}")
 # SCENARIO 5 : Advanced Analysis + Multiple Graphs
 # =====================================================================
 
-"""
-You are asked to perform a detailed analysis of review patterns. 
+"""You are asked to perform a detailed analysis of review patterns. 
 Part 1: Feature Engineering 
 1. Create a new column: 
 ○ score_category: 
@@ -308,7 +312,7 @@ Part 1: Feature Engineering
 
 Part 2: NumPy Analysis 
 3. Use NumPy to: 
-○ Calculate yearly score growth using np.diff() on average yearly scores
+○ Calculate yearly score growth using np.diff() on average yearly scores 
 
 Part 3: Visualizations 
 Line Graph 
@@ -357,18 +361,26 @@ df["editors_choice"] = df["editors_choice"].map({"Y": 1, "N": 0})
 # ---------------------------------------------------------------
 # np.diff gives (next value - current value). Applied on the average score of
 # each year it tells how much the average score went up or down every year.
-# avg_scores and years come from Scenario 2 (only the reliable years).
+# avg_scores and years come from Scenario 2 (all years).
 growth = np.diff(avg_scores)
 growth_years = years[1:]                  # growth starts from the 2nd year
 
-print("\nYearly score growth (change compared to the previous year):")
-for y, g in zip(growth_years, growth):
-    print(f"  {y}: {g:+.3f}")
+# The first change (1970 -> 1996) jumps over 26 years that have no data, so it is
+# not a real "yearly" change. consecutive is True only when the next year is +1.
+consecutive = np.diff(years) == 1
 
-best = growth.argmax()                    # position of the biggest increase
-worst = growth.argmin()                   # position of the biggest decrease
-print(f"\nBiggest yearly increase: {growth_years[best]} ({growth[best]:+.3f})")
-print(f"Biggest yearly decrease: {growth_years[worst]} ({growth[worst]:+.3f})")
+print("\nYearly score growth (change compared to the previous year):")
+for y, g, ok in zip(growth_years, growth, consecutive):
+    note = "" if ok else "   <- jump from the single 1970 review (not a yearly change)"
+    print(f"  {y}: {g:+.3f}{note}")
+
+# Biggest increase / decrease, looking only at real year-to-year changes
+real_growth = growth[consecutive]
+real_years = growth_years[consecutive]
+best = real_growth.argmax()               # position of the biggest increase
+worst = real_growth.argmin()              # position of the biggest decrease
+print(f"\nBiggest yearly increase: {real_years[best]} ({real_growth[best]:+.3f})")
+print(f"Biggest yearly decrease: {real_years[worst]} ({real_growth[worst]:+.3f})")
 
 # ---------------------------------------------------------------
 # PART 3 : Visualizations (each one is saved, as asked in Part 4)
@@ -379,7 +391,7 @@ plt.plot(years, avg_scores, marker="o", color="green")
 plt.title("Trend of Average Score per Release Year")
 plt.xlabel("Release Year")
 plt.ylabel("Average Score")
-plt.xticks(years, rotation=45)             # show every year as a whole number (no 1997.5)
+plt.xticks(years, rotation=90, fontsize=8)  # show every year as a whole number (no 1997.5)
 plt.grid(True)
 plt.tight_layout()
 
@@ -390,7 +402,6 @@ plt.close()
 # ---- 5. Stacked bar chart: count of score_category per release_year ----
 # crosstab counts how many games fall in each (year, category) pair.
 category_counts = pd.crosstab(df["release_year"], df["score_category"])
-category_counts = category_counts[category_counts.index.isin(reliable_years)]
 category_counts = category_counts[["Average", "Good", "Excellent"]]   # fixed order
 
 x_positions = np.arange(len(category_counts))        # one position per year
@@ -437,15 +448,21 @@ print("INSIGHTS")
 print("-" * 60)
 
 # Insight 1: Which years had the highest scores?
-print("\n1) Years with the highest average score:")
+print("\n1) Years with the highest average score (all years):")
 top_years = yearly_avg.sort_values(ascending=False).head(3)
 for y, s in top_years.items():
-    print(f"   {y}: {s:.2f}")
+    print(f"   {y}: {s:.2f}  ({reviews_per_year[y]} reviews)")
+print(f"   Years with at least {MIN_REVIEWS} reviews only:")
+top_years_reliable = yearly_avg[yearly_avg.index.isin(reliable_years)].sort_values(ascending=False).head(3)
+for y, s in top_years_reliable.items():
+    print(f"   {y}: {s:.2f}  ({reviews_per_year[y]} reviews)")
+print("   Note: 1970 is a single review, so it is not a reliable top year.")
 
 # Insight 2: Did high scores increase over time?
 # Share (%) of "Excellent" games in each year, then compare the first 5 years
-# with the last 5 years.
-excellent_share = category_counts["Excellent"] / category_counts.sum(axis=1) * 100
+# with the last 5 years. Only years with enough reviews are used here.
+reliable_counts = category_counts[category_counts.index.isin(reliable_years)]
+excellent_share = reliable_counts["Excellent"] / reliable_counts.sum(axis=1) * 100
 first5 = excellent_share.iloc[:5].mean()
 last5 = excellent_share.iloc[-5:].mean()
 print("\n2) Share of 'Excellent' games (score >= 9):")
