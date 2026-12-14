@@ -1,0 +1,32 @@
+FastAPI CRUD Q1 - Additional Questions & Answers
+
+1. What is CRUD in FastAPI?
+CRUD means Create, Read, Update, Delete - the four basic operations on data
+(POST, GET, PUT, DELETE).
+
+2. Why do we use the POST method for inserting data?
+POST is used to create new data, and the data is sent safely in the request body.
+
+3. Difference between PUT and PATCH
+PUT updates the whole record. PATCH updates only some fields.
+
+4. What is the path parameter?
+A value in the URL that identifies an item. Example: in /students/{id}, id is the path parameter.
+
+5. What is the request body in FastAPI?
+The JSON data sent by the client in POST and PUT requests.
+
+6. Why do we use Pydantic models?
+To validate the data sent by the user (correct types and required fields).
+
+7. What status code is returned for successful deletion?
+200 OK (or 204 No Content).
+
+8. How can we check whether a student exists before updating?
+Search the list for the id. If it is not found, raise a 404 error.
+
+9. What happens if duplicate IDs are inserted?
+Get, update and delete work only on the first matching student. To avoid this, generate ids automatically.
+
+10. How does FastAPI automatically generate Swagger UI?
+FastAPI reads the routes and parameters of our code and creates the API documentation at /docs.
