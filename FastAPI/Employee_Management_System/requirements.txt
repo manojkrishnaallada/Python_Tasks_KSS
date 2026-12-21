@@ -1,0 +1,7 @@
+fastapi             # Web framework used to build the REST APIs (POST/GET/PUT/DELETE endpoints)
+uvicorn     # Server that runs the FastAPI app (command: uvicorn main:app --reload)
+sqlalchemy             # ORM / database toolkit to run SQL queries from Python
+pymysql                # MySQL driver so SQLAlchemy can connect to the MySQL database
+cryptography          # Needed by PyMySQL for MySQL 8 secure login (caching_sha2_password)
+pydantic        # Validates request data (name, salary, email format) in API requests
+python-dotenv          # Reads DB username/password from a .env file instead of hardcoding
