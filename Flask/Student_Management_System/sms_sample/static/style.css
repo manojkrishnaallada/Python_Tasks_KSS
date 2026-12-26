@@ -1,0 +1,48 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", Arial, sans-serif; background: #f5f3ff; color: #1e1b4b; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+         padding: 22px 28px 54px; color: #fff; background: linear-gradient(120deg, #4338ca, #7c3aed); }
+header a { color: #fff; margin-left: 16px; }
+main { max-width: 1100px; margin: -32px auto 24px; padding: 0 16px; }
+.login { display: flex; flex-wrap: wrap; gap: 8px; }
+.card { background: #fff; border: 0; border-radius: 14px; padding: 20px; box-shadow: 0 6px 20px #4338ca1f; }
+fieldset.card { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+fieldset:disabled, input:disabled { opacity: .5; }
+input, select { width: 100%; padding: 11px; border: 1px solid #ddd6fe; border-radius: 8px; font: inherit; }
+.login input { width: 160px; }
+button { padding: 11px 18px; border: 0; border-radius: 8px; background: #4f46e5; color: #fff; font: inherit; cursor: pointer; }
+.login button { background: #fbbf24; color: #1e1b4b; }
+.plain { background: #ede9fe; color: #4338ca; }
+.notice { background: #fef3c7; padding: 12px; border-radius: 10px; margin-bottom: 12px; text-align: center; }
+#message { min-height: 44px; padding: 12px; text-align: center; color: #b91c1c; }
+#search { margin-bottom: 14px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid #ede9fe; white-space: nowrap; }
+th { color: #6d28d9; }
+td button { width: 36px; height: 36px; padding: 8px; margin-right: 6px; background: #ede9fe; color: #4f46e5; }
+td button[title="Delete"] { background: #fee2e2; color: #dc2626; }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Campus Corner theme */
+body { background: #fffaf0; color: #1f2937; }
+header { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 20px; max-width: 1100px; margin: 20px auto;
+         padding: 36px; background: #ccfbf1; color: #134e4a; border-radius: 32px; }
+header h1 { font-size: 2.8rem; }
+header p { margin: 10px 0; }
+header a { color: #134e4a; margin: 0; }
+header img { width: 100%; max-height: 260px; }
+.login { display: grid; gap: 8px; max-width: 280px; }
+.login input { width: 100%; }
+main { margin: 0 auto 24px; }
+.card { border-radius: 24px; box-shadow: none; border: 2px solid #99f6e4; }
+input, select { border-color: #99f6e4; border-radius: 30px; }
+button, .login button { background: #f97316; color: #fff; border-radius: 30px; }
+.plain { background: #ccfbf1; color: #134e4a; }
+.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
+article { text-align: center; padding: 20px; background: #fff; border-radius: 24px; border: 2px solid #fde68a; overflow-wrap: anywhere; }
+article span { display: inline-grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #0f766e; color: #fff; font-size: 1.6rem; }
+article p { margin: 6px 0; }
+article button { width: 38px; height: 38px; padding: 8px; margin: 4px; background: #ccfbf1; color: #0f766e; }
+article button[title="Delete"] { background: #fee2e2; color: #dc2626; }
+@media (max-width: 700px) { header { grid-template-columns: 1fr; margin: 8px; padding: 22px; } }
