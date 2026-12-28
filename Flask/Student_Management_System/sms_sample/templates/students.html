@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-head">
+    <h1>Students</h1>
+    <div class="actions">
+        <button class="ghost" onclick="print()">Print</button>
+        <button class="ghost" id="export">Export CSV</button>
+    </div>
+</div>
+<div class="tools">
+    <input id="search" type="search" placeholder="Search name, ID, course, department" aria-label="Search students">
+    <select id="gender" aria-label="Filter by gender"><option value="">All genders</option><option>Male</option><option>Female</option><option>Other</option></select>
+    <select id="sort" aria-label="Sort students"><option value="id">Sort by ID</option><option value="name">Sort by name</option><option value="age">Sort by age</option><option value="course">Sort by course</option></select>
+</div>
+<div class="sheet flush">
+    <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Course</th><th>Department</th><th>Gender</th><th>Age</th><th>Actions</th></tr></thead>
+        <tbody id="rows"></tbody>
+    </table>
+</div>
+<dialog id="profile"><div id="details"></div><form method="dialog"><button>Close</button></form></dialog>
+{% endblock %}

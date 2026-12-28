@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+    <div>
+        <h1>Every student, on one register.</h1>
+        <p class="lead">Add, search, update and mark attendance without digging through files.</p>
+        <a class="btn big" href="{{ '/dashboard' if logged_in else '/login' }}">{{ 'Open dashboard' if logged_in else 'Log in to start' }}</a>
+    </div>
+    <div class="register pop" aria-hidden="true">
+        <div class="register-head"><b>Example register</b><span>Mon Tue Wed Thu Fri</span></div>
+        {% for name, days in [('Aarav Sharma', '11111'), ('Diya Reddy', '11011'), ('Kabir Khan', '10111'), ('Meera Iyer', '11111'), ('Rohan Das', '11100')] %}
+        <div class="register-row"><span>{{ name }}</span><span class="marks">{% for d in days %}<i class="{{ 'on' if d == '1' }}"></i>{% endfor %}</span></div>
+        {% endfor %}
+    </div>
+</section>
+<section class="features">
+    <div><h3>Quick entry</h3><p>Five fields, one button, and the student is on record.</p></div>
+    <div><h3>Smart search</h3><p>Find anyone by name, ID, course or department.</p></div>
+    <div><h3>Daily attendance</h3><p>Tap a name to mark that student present.</p></div>
+</section>
+{% endblock %}

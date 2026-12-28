@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-head">
+    <h1>Attendance</h1>
+    <div class="actions">
+        <input id="date" type="date" aria-label="Attendance date">
+        <button id="all">Mark all present</button>
+    </div>
+</div>
+<p id="summary"></p>
+<div id="list"></div>
+<p class="hint">Attendance is saved in this browser only.</p>
+{% endblock %}

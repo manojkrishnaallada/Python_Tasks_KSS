@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<form id="studentForm" class="sheet admission pop">
+    <h1 id="formTitle">Add student</h1>
+    <label class="wide">Student name<input name="name" required maxlength="100"></label>
+    <label>Course<input name="course" required maxlength="100"></label>
+    <label>Department<input name="department" required maxlength="100"></label>
+    <label>Gender<select name="gender" required><option value="">Choose one</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+    <label>Age<input name="age" type="number" required min="1" max="120"></label>
+    <button class="big wide">Save student</button>
+</form>
+{% endblock %}

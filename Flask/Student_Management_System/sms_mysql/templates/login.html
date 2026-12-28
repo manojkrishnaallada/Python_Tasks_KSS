@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="login pop">
+    <div class="login-art"><img src="{{ url_for('static', filename='hero.svg') }}" alt=""></div>
+    <form method="post">
+        <h1>Welcome back</h1>
+        <p class="hint">Log in to open the register.</p>
+        <label>Username<input name="username" required autofocus autocomplete="username"></label>
+        <label>Password<input name="password" id="password" type="password" required autocomplete="current-password"></label>
+        <label class="inline"><input type="checkbox" onclick="password.type = this.checked ? 'text' : 'password'"> Show password</label>
+        <button class="big">Log in</button>
+        <p class="error" role="alert">{{ error }}</p>
+    </form>
+</div>
+{% endblock %}
